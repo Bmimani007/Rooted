@@ -1,0 +1,24 @@
+{
+  "_howToEdit": "Edit this file to change the About page. No code changes are needed. Photos go in the public/team/ (team) or public/about/ (About photo) folder, and you type the path below starting from inside public/, for example team/aadhaar.jpg. A full https:// link to an image also works. Leave a photo as \"\" to show the person's initials instead. JPG, PNG or WebP all work; square photos of about 400 x 400 px look best for the team. You can add or remove people: each person is one { ... } block, separated by commas.",
+
+  "aboutPhoto": {
+    "src": "about/about-photo.jpg",
+    "alt": "A trident maple bonsai with its roots growing over a rock",
+    "credit": "Photo: trident maple bonsai, public domain, via Wikimedia Commons",
+    "creditLink": "https://commons.wikimedia.org/wiki/File:BonsaiTridentMaple.jpg"
+  },
+
+  "teamHeading": "The people behind ROOTED",
+  "teamIntro": "The leadership team building ROOTED, from plants and technology to customers and growth.",
+
+  "team": [
+    { "name": "Kashish Sehgal", "designation": "Founder & Chief Executive Officer (CEO)", "photo": "public/team/kashish.png" },
+    { "name": "Tushar Goel", "designation": "Chief Operating Officer (COO)", "photo": "public/team/tushar.png" },
+    { "name": "Aayush Kumar Panda", "designation": "Chief Technology Officer (CTO)", "photo": "public/team/aayush.png" },
+    { "name": "Naman Agarwal", "designation": "Chief Marketing Officer (CMO)", "photo": "public/team/naman.jpeg" },
+    { "name": "Bharat Mimani", "designation": "Chief Financial Officer (CFO)", "photo": "public/team/bharat.jpeg" },
+    { "name": "Jaysree SS", "designation": "Chief Product Officer (CPO)", "photo": "public/team/jaysree.jpeg" },
+    { "name": "Anuja Hota", "designation": "Chief Human Resource Officer (CHRO)", "photo": "public/team/anuja.png" },
+    { "name": "Khushal Bagaria", "designation": "Chief Legal Officer (CLO)", "photo": "public/team/khushal.png" }
+  ]
+}

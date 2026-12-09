@@ -7,6 +7,7 @@ import { Accordion, Breadcrumbs, PageHeader, ProductCard, fileToDataUrl } from '
 import { artDataUrl } from '../lib/art';
 import Icon from '../components/Icon';
 import NotFound from './NotFound';
+import aboutData from '../data/about.json';
 
 type Page = 'trial' | 'about' | 'contact' | 'faq' | 'policy' | 'credits';
 export default function Info({ page }: { page: Page }) {
@@ -43,6 +44,50 @@ function TrialRules() {
   );
 }
 
+// ---- About page content comes from src/data/about.json, so photos, names and designations can be edited without touching code ----
+interface TeamMember { name: string; designation: string; photo?: string }
+const ABOUT = aboutData as { aboutPhoto?: { src?: string; alt?: string; credit?: string; creditLink?: string }; teamHeading?: string; teamIntro?: string; team?: TeamMember[] };
+/** "team/asha.jpg" -> served from public/; full http(s) links and data: URLs are used as they are. */
+const publicUrl = (p?: string) => (!p ? '' : /^(https?:|data:)/.test(p) ? p : `${import.meta.env.BASE_URL}${p.replace(/^\/+/, '').replace(/^public\//, '')}`);
+const initials = (name: string) => name.split(/\s+/).filter((w) => w && w.toLowerCase() !== 'member' && w.toLowerCase() !== 'name').map((w) => w[0]).join('').slice(0, 2).toUpperCase() || 'R';
+
+function AboutPhoto() {
+  const ph = ABOUT.aboutPhoto; const src = publicUrl(ph?.src); const [failed, setFailed] = useState(false);
+  if (!src || failed) return <div className="rounded-2xl bg-sage-100 aspect-[4/3] grid place-items-center"><img src={artDataUrl({ type: 'bonsai' }, 'about')} alt="Illustration of a bonsai tree with visible roots" className="h-4/5" /></div>;
+  return (
+    <figure>
+      <img src={src} alt={ph?.alt || 'ROOTED'} onError={() => setFailed(true)} className="rounded-2xl aspect-[4/3] w-full object-cover bg-sage-100" loading="lazy" />
+      {ph?.credit && <figcaption className="mt-2 text-xs text-charcoal-500">{ph.creditLink ? <a href={ph.creditLink} target="_blank" rel="noopener noreferrer" className="underline">{ph.credit}</a> : ph.credit}</figcaption>}
+    </figure>
+  );
+}
+
+function MemberPhoto({ m }: { m: TeamMember }) {
+  const src = publicUrl(m.photo); const [failed, setFailed] = useState(false);
+  if (!src || failed) return <div className="aspect-square rounded-2xl bg-sage-100 grid place-items-center font-serif text-5xl text-forest" aria-hidden="true">{initials(m.name)}</div>;
+  return <img src={src} alt={`${m.name}, ${m.designation}`} onError={() => setFailed(true)} loading="lazy" className="aspect-square w-full rounded-2xl object-cover bg-sage-100" />;
+}
+
+function Team() {
+  const team = ABOUT.team ?? [];
+  if (!team.length) return null;
+  return (
+    <section className="mt-12" aria-labelledby="team-h">
+      <h2 id="team-h">{ABOUT.teamHeading || 'The people behind ROOTED'}</h2>
+      {ABOUT.teamIntro && <p className="mt-2 text-charcoal/80 max-w-2xl">{ABOUT.teamIntro}</p>}
+      <ul className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-5">
+        {team.map((m, i) => (
+          <li key={i} className="card p-4">
+            <MemberPhoto m={m} />
+            <p className="mt-3 font-serif text-xl text-forest leading-tight">{m.name}</p>
+            <p className="text-sm text-charcoal/80 mt-0.5">{m.designation}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function About() {
   return (
     <Shell title="About ROOTED" crumb="About" path="/about" description="ROOTED makes green living a natural part of every home in urban India: AI-assisted plant choices, honest care help and gardeners on demand.">
@@ -52,7 +97,7 @@ function About() {
           <p>A plant’s roots anchor it, draw in nourishment and quietly shape how well everything above the soil grows. We think the same is true for the green things in our homes: get the basics right, the light, the pot, the care, and everything else follows.</p>
           <p>ROOTED started with a simple frustration. Most people in Indian cities buy a plant because it looks lovely in a photo, put it in a spot it hates, and blame themselves when it dies. We wanted to start from your space instead.</p>
         </div>
-        <div className="rounded-2xl bg-sage-100 aspect-[4/3] grid place-items-center"><img src={artDataUrl({ type: 'bonsai' }, 'about')} alt="Illustration of a bonsai tree with visible roots" className="h-4/5" /></div>
+        <AboutPhoto />
       </div>
       <div className="mt-12 grid md:grid-cols-2 gap-5">
         <div className="rounded-2xl bg-forest text-cream p-8"><p className="text-sage text-sm">Vision</p><p className="font-serif text-3xl mt-2">To make green living a natural part of every home.</p></div>
@@ -60,6 +105,7 @@ function About() {
       </div>
       <h2 className="mt-12">What we value</h2>
       <ul className="mt-5 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">{[['Honesty', 'We say when we are unsure, and when you need an expert.'], ['Calm', 'Help when you ask. No nagging reminders or pushy popups.'], ['Safety', 'Organic first. Clear warnings on chemicals. Pet-safe options always.'], ['Access', 'Good plants for every budget, starting under ₹200.']].map(([t, d]) => <li key={t} className="card p-5"><h3 className="text-2xl">{t}</h3><p className="text-sm mt-1 text-charcoal/80">{d}</p></li>)}</ul>
+      <Team />
       <p className="mt-10 text-sm text-charcoal-500">ROOTED is a university e-commerce project (MKT 502, Group 4). The store is a working demo; products, prices and people shown are samples.</p>
     </Shell>
   );
