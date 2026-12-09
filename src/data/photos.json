@@ -194,5 +194,859 @@
   "artist": "Timothy A. Gonsalves",
   "license": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Top_Chin_Cactus_Ooty_Jun25_A7CR_05768-856_zsp.jpg"
+ },
+ "hero": {
+  "file": "hero.webp",
+  "title": "File:Green living room corner (Unsplash).jpg",
+  "artist": "Brina Blum brina_blum",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Green_living_room_corner_(Unsplash).jpg"
+ },
+ "space-bedroom": {
+  "file": "space-bedroom.webp",
+  "title": "File:Cozy bedroom with a dog resting on the floor near a chair and a small table in a well-lit modern space.jpg",
+  "artist": "Shixart1985",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cozy_bedroom_with_a_dog_resting_on_the_floor_near_a_chair_and_a_small_table_in_a_well-lit_modern_space.jpg"
+ },
+ "space-kitchen": {
+  "file": "space-kitchen.webp",
+  "title": "File:Ocimum basilicum, lemon basil, view 2 (SaatPilot).jpg",
+  "artist": "Steffen Bauer (www.saatpilot.de)",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ocimum_basilicum,_lemon_basil,_view_2_(SaatPilot).jpg"
+ },
+ "space-terrace": {
+  "file": "space-terrace.webp",
+  "title": "File:Rooftop farm at the Essex (65787p).jpg",
+  "artist": "Rhododendrites",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rooftop_farm_at_the_Essex_(65787p).jpg"
+ },
+ "p012": {
+  "file": "p012.webp",
+  "title": "File:Maceta Piñanona.JPG",
+  "artist": "Mariel Corona",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Maceta_Pi%C3%B1anona.JPG"
+ },
+ "p032": {
+  "file": "p032.webp",
+  "title": "File:Dypsis lutescens 02.jpg",
+  "artist": "Digigalos",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dypsis_lutescens_02.jpg"
+ },
+ "p011": {
+  "file": "p011.webp",
+  "title": "File:Starr 071224-0618 Ficus lyrata.jpg",
+  "artist": "Forest & Kim Starr",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Starr_071224-0618_Ficus_lyrata.jpg"
+ },
+ "p088": {
+  "file": "p088.webp",
+  "title": "File:Flaming Katy in a Ceramic Pot 2.jpg",
+  "artist": "Slyronit",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Flaming_Katy_in_a_Ceramic_Pot_2.jpg"
+ },
+ "p059": {
+  "file": "p059.webp",
+  "title": "File:Hibiscus Rosa-Sinensis from side in pot.jpg",
+  "artist": "Riquix",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hibiscus_Rosa-Sinensis_from_side_in_pot.jpg"
+ },
+ "p111": {
+  "file": "p111.webp",
+  "title": "File:Sifted vermicompost vermicast.png",
+  "artist": "Renatotcm",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sifted_vermicompost_vermicast.png"
+ },
+ "p034": {
+  "file": "p034.webp",
+  "title": "File:Chamaedorea elegans - Iman Fakhri.jpg",
+  "artist": "ImanFakhri",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chamaedorea_elegans_-_Iman_Fakhri.jpg"
+ },
+ "p137": {
+  "file": "p137.webp",
+  "title": "File:Awnic plant stands.jpg",
+  "artist": "Guanhao",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Awnic_plant_stands.jpg"
+ },
+ "p147": {
+  "file": "p147.webp",
+  "title": "File:Avenue des Champs-Elysées, Paris 12 December 2020.jpg",
+  "artist": "Pierre Blaché from Paris, France",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Avenue_des_Champs-Elys%C3%A9es,_Paris_12_December_2020.jpg"
+ },
+ "p049": {
+  "file": "p049.webp",
+  "title": "File:Jardon20210729 ohs16.jpg",
+  "artist": "PetrohsW",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jardon20210729_ohs16.jpg"
+ },
+ "p056": {
+  "file": "p056.webp",
+  "title": "File:Pot of basil sprouts (Ocimum basilicum) - 20050422.jpg",
+  "artist": "Jon Eben Field from Vancouver, British Columbia, Canada.",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pot_of_basil_sprouts_(Ocimum_basilicum)_-_20050422.jpg"
+ },
+ "p055": {
+  "file": "p055.webp",
+  "title": "File:Koriander (Coriandrum sativum) Topfkräuter Produktion--Josef Schlaghecken.jpg",
+  "artist": "Schlaghecken Josef",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Koriander_(Coriandrum_sativum)_Topfkr%C3%A4uter_Produktion--Josef_Schlaghecken.jpg"
+ },
+ "p093": {
+  "file": "p093.webp",
+  "title": "File:Old terracotta pots - geograph.org.uk - 4950281.jpg",
+  "artist": "Jonathan Billinger",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Old_terracotta_pots_-_geograph.org.uk_-_4950281.jpg"
+ },
+ "p190": {
+  "file": "p190.webp",
+  "title": "File:Ocimum Basilicum leaf lighted by the left.jpg",
+  "artist": "BernaBotto",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ocimum_Basilicum_leaf_lighted_by_the_left.jpg"
+ },
+ "p096": {
+  "file": "p096.webp",
+  "title": "File:Maceta.jpg",
+  "artist": "Michelangelo-36",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Maceta.jpg"
+ },
+ "p142": {
+  "file": "p142.webp",
+  "title": "File:Expeller (4).jpg",
+  "artist": "Jaipuria",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Expeller_(4).jpg"
+ },
+ "p135": {
+  "file": "p135.webp",
+  "title": "File:My trusty gardening gloves & secateurs which need a good clean by the look of them (8711272274).jpg",
+  "artist": "shrinkin'violet from Bristol, UK",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:My_trusty_gardening_gloves_%26_secateurs_which_need_a_good_clean_by_the_look_of_them_(8711272274).jpg"
+ },
+ "p160": {
+  "file": "p160.webp",
+  "title": "File:Solanum melongena 24 08 2012 (1).JPG",
+  "artist": "Joydeep",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG"
+ },
+ "p113": {
+  "file": "p113.webp",
+  "title": "File:COW DUNG MANURE.jpg",
+  "artist": "Nadinviki",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:COW_DUNG_MANURE.jpg"
+ },
+ "p116": {
+  "file": "p116.webp",
+  "title": "File:Orchid Nursery.jpg",
+  "artist": "Wilfredo Rodríguez (Wilfredor)",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Orchid_Nursery.jpg"
+ },
+ "p038": {
+  "file": "p038.webp",
+  "title": "File:Crassula ovata + Florero.jpg",
+  "artist": "Arch. Attilio Mileto - attilio.mileto@florero.net",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Crassula_ovata_%2B_Florero.jpg"
+ },
+ "p154": {
+  "file": "p154.webp",
+  "title": "File:Cactus soil.jpg",
+  "artist": "Testmaskara",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cactus_soil.jpg"
+ },
+ "p023": {
+  "file": "p023.webp",
+  "title": "File:Chlorophytum comosum in a pot.jpg",
+  "artist": "Nithyashree Balasupramaniyan",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chlorophytum_comosum_in_a_pot.jpg"
+ },
+ "p009": {
+  "file": "p009.webp",
+  "title": "File:Green plants V.JPG",
+  "artist": "Ryomaandres",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Green_plants_V.JPG"
+ },
+ "p002": {
+  "file": "p002.webp",
+  "title": "File:Sansevieria trifasciata 12zz.jpg",
+  "artist": "Photo by David J. Stang",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sansevieria_trifasciata_12zz.jpg"
+ },
+ "p003": {
+  "file": "p003.webp",
+  "title": "File:Cylindrical snake plant.jpg",
+  "artist": "Dandy1022",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cylindrical_snake_plant.jpg"
+ },
+ "p013": {
+  "file": "p013.webp",
+  "title": "File:Monstera Adansonii.jpg",
+  "artist": "CHAM203",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Monstera_Adansonii.jpg"
+ },
+ "p024": {
+  "file": "p024.webp",
+  "title": "File:Aglaonema modestum.jpg",
+  "artist": "Mangostar",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Aglaonema_modestum.jpg"
+ },
+ "p026": {
+  "file": "p026.webp",
+  "title": "File:Syngonium podophyllum ( Arrowhead plant) 001.jpg",
+  "artist": "Jeremyida002",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Syngonium_podophyllum_(_Arrowhead_plant)_001.jpg"
+ },
+ "p027": {
+  "file": "p027.webp",
+  "title": "File:Young Dieffenbachia in a pot.jpg",
+  "artist": "Uprising Man",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Young_Dieffenbachia_in_a_pot.jpg"
+ },
+ "p029": {
+  "file": "p029.webp",
+  "title": "File:Anthurium in Kerala.jpg",
+  "artist": "Ganesh Mohan T",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Anthurium_in_Kerala.jpg"
+ },
+ "p031": {
+  "file": "p031.webp",
+  "title": "File:Frauenhaarfarn (Adiantum raddianum 'Fragrans') (20524424239).jpg",
+  "artist": "Maja Dumat from Deutschland (Germany)",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Frauenhaarfarn_(Adiantum_raddianum_%27Fragrans%27)_(20524424239).jpg"
+ },
+ "p033": {
+  "file": "p033.webp",
+  "title": "File:Howea forsteriana in Nursery.jpg",
+  "artist": "Sea Crest Nursery",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Howea_forsteriana_in_Nursery.jpg"
+ },
+ "p035": {
+  "file": "p035.webp",
+  "title": "File:Starr-070906-8683-Beaucarnea recurvata-in pot-Kula Ace Hardware and Nursery-Maui (24264927063).jpg",
+  "artist": "Forest and Kim Starr",
+  "license": "CC BY 3.0 us",
+  "page": "https://commons.wikimedia.org/wiki/File:Starr-070906-8683-Beaucarnea_recurvata-in_pot-Kula_Ace_Hardware_and_Nursery-Maui_(24264927063).jpg"
+ },
+ "p037": {
+  "file": "p037.webp",
+  "title": "File:Aloe barbadensis Miller.jpg",
+  "artist": "Phina001",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Aloe_barbadensis_Miller.jpg"
+ },
+ "p039": {
+  "file": "p039.webp",
+  "title": "File:Echeveria 'Lola' (Tangopaso) D2506.jpg",
+  "artist": "Tangopaso",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Echeveria_%27Lola%27_(Tangopaso)_D2506.jpg"
+ },
+ "p040": {
+  "file": "p040.webp",
+  "title": "File:Echeveria elegans 01.JPG",
+  "artist": "Sanja565658",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Echeveria_elegans_01.JPG"
+ },
+ "p042": {
+  "file": "p042.webp",
+  "title": "File:Senecio rowleyanus potted.jpg",
+  "artist": "Flickr user Forest and Kim Starr",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Senecio_rowleyanus_potted.jpg"
+ },
+ "p044": {
+  "file": "p044.webp",
+  "title": "File:EuphorbiaTrigona.png",
+  "artist": "Totteandersson1",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:EuphorbiaTrigona.png"
+ },
+ "p048": {
+  "file": "p048.webp",
+  "title": "File:Holy Basil(Rama,Krishna;Ocimum tenuiflorum).jpg",
+  "artist": "Diamante Phi",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Holy_Basil(Rama,Krishna;Ocimum_tenuiflorum).jpg"
+ },
+ "p051": {
+  "file": "p051.webp",
+  "title": "File:Cymbopogon citratus - Alipore - Kolkata 2013-02-10 4624.JPG",
+  "artist": "Biswarup Ganguly",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cymbopogon_citratus_-_Alipore_-_Kolkata_2013-02-10_4624.JPG"
+ },
+ "p052": {
+  "file": "p052.webp",
+  "title": "File:Withania somnifera (ashwagandha), fruit (SaatPilot).jpg",
+  "artist": "Steffen Bauer (www.saatpilot.de)",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Withania_somnifera_(ashwagandha),_fruit_(SaatPilot).jpg"
+ },
+ "p053": {
+  "file": "p053.webp",
+  "title": "File:Bacopa monnieri (water hyssop, brahmi), flowering mat (SaatPilot).jpg",
+  "artist": "Steffen Bauer (www.saatpilot.de)",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bacopa_monnieri_(water_hyssop,_brahmi),_flowering_mat_(SaatPilot).jpg"
+ },
+ "p054": {
+  "file": "p054.webp",
+  "title": "File:Starr-120613-9645-Stevia rebaudiana-in pots-Walmart Nursery Kahului-Maui (24777537119).jpg",
+  "artist": "Forest and Kim Starr",
+  "license": "CC BY 3.0 us",
+  "page": "https://commons.wikimedia.org/wiki/File:Starr-120613-9645-Stevia_rebaudiana-in_pots-Walmart_Nursery_Kahului-Maui_(24777537119).jpg"
+ },
+ "p060": {
+  "file": "p060.webp",
+  "title": "File:Hibiscus rosa-sinensis (138).jpg",
+  "artist": "Dinkun Chen",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hibiscus_rosa-sinensis_(138).jpg"
+ },
+ "p061": {
+  "file": "p061.webp",
+  "title": "File:Rosa chinensis (China rose), flower (SaatPilot).jpg",
+  "artist": "Steffen Bauer (www.saatpilot.de)",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rosa_chinensis_(China_rose),_flower_(SaatPilot).jpg"
+ },
+ "p063": {
+  "file": "p063.webp",
+  "title": "File:Bougainvillea glabra at Kadavoor.jpg",
+  "artist": "Jeevan Jose, Kerala, India",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bougainvillea_glabra_at_Kadavoor.jpg"
+ },
+ "p064": {
+  "file": "p064.webp",
+  "title": "File:Yellow French Marigold Flower.jpg",
+  "artist": "Imcall",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Yellow_French_Marigold_Flower.jpg"
+ },
+ "p065": {
+  "file": "p065.webp",
+  "title": "File:Starr-150325-0443-Pelargonium x hortorum-flowering in pot-Residences Sand Island-Midway Atoll (25239439896).jpg",
+  "artist": "Forest and Kim Starr",
+  "license": "CC BY 3.0 us",
+  "page": "https://commons.wikimedia.org/wiki/File:Starr-150325-0443-Pelargonium_x_hortorum-flowering_in_pot-Residences_Sand_Island-Midway_Atoll_(25239439896).jpg"
+ },
+ "p068": {
+  "file": "p068.webp",
+  "title": "File:Lavandula angustifolia (English lavender), flower spikes (SaatPilot).jpg",
+  "artist": "Steffen Bauer (www.saatpilot.de)",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lavandula_angustifolia_(English_lavender),_flower_spikes_(SaatPilot).jpg"
+ },
+ "p069": {
+  "file": "p069.webp",
+  "title": "File:Chrysanthemum × morifolium Dompierre 1.jpg",
+  "artist": "Jebulon",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chrysanthemum_%C3%97_morifolium_Dompierre_1.jpg"
+ },
+ "p070": {
+  "file": "p070.webp",
+  "title": "File:Petunia hybrida (331691695).jpg",
+  "artist": "Dinesh Valke from Thane, India",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Petunia_hybrida_(331691695).jpg"
+ },
+ "p072": {
+  "file": "p072.webp",
+  "title": "File:Plumeria rubra 2852.jpg",
+  "artist": "Vengolis",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Plumeria_rubra_2852.jpg"
+ },
+ "p073": {
+  "file": "p073.webp",
+  "title": "File:Chamaedorea seifrizii-2-JNTBGRI-kerala-India.jpg",
+  "artist": "Yercaud-elango",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chamaedorea_seifrizii-2-JNTBGRI-kerala-India.jpg"
+ },
+ "p074": {
+  "file": "p074.webp",
+  "title": "File:Ficus benjamina variegata in pot D130210.jpg",
+  "artist": "Tangopaso",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Ficus_benjamina_variegata_in_pot_D130210.jpg"
+ },
+ "p076": {
+  "file": "p076.webp",
+  "title": "File:Psidium guajava leafbud 26032014.jpg",
+  "artist": "Joydeep",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Psidium_guajava_leafbud_26032014.jpg"
+ },
+ "p078": {
+  "file": "p078.webp",
+  "title": "File:Starr 080103-1269 Carica papaya.jpg",
+  "artist": "Forest & Kim Starr",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Starr_080103-1269_Carica_papaya.jpg"
+ },
+ "p080": {
+  "file": "p080.webp",
+  "title": "File:Starr-150325-0566-Ficus microcarpa-in pot-Residences Sand Island-Midway Atoll (24635403554).jpg",
+  "artist": "Forest and Kim Starr",
+  "license": "CC BY 3.0 us",
+  "page": "https://commons.wikimedia.org/wiki/File:Starr-150325-0566-Ficus_microcarpa-in_pot-Residences_Sand_Island-Midway_Atoll_(24635403554).jpg"
+ },
+ "p081": {
+  "file": "p081.webp",
+  "title": "File:Portulacaria afra (bonsai) D220524.jpg",
+  "artist": "Tangopaso",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Portulacaria_afra_(bonsai)_D220524.jpg"
+ },
+ "p082": {
+  "file": "p082.webp",
+  "title": "File:Juniperus procumbens nana MN 2007.JPG",
+  "artist": "SEWilco",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Juniperus_procumbens_nana_MN_2007.JPG"
+ },
+ "p083": {
+  "file": "p083.webp",
+  "title": "File:Ficus benghalensis - Bonsai - Alipore - Kolkata 2013-02-10 4769.JPG",
+  "artist": "Biswarup Ganguly",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ficus_benghalensis_-_Bonsai_-_Alipore_-_Kolkata_2013-02-10_4769.JPG"
+ },
+ "p084": {
+  "file": "p084.webp",
+  "title": "File:Epipremnum aureum (Marble Queen) houseplant (2).png",
+  "artist": "Spnq",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Epipremnum_aureum_(Marble_Queen)_houseplant_(2).png"
+ },
+ "p085": {
+  "file": "p085.webp",
+  "title": "File:Starr-100411-4404-Ceropegia woodii-in pot-Ulana St Makawao-Maui (24660242869).jpg",
+  "artist": "Forest and Kim Starr",
+  "license": "CC BY 3.0 us",
+  "page": "https://commons.wikimedia.org/wiki/File:Starr-100411-4404-Ceropegia_woodii-in_pot-Ulana_St_Makawao-Maui_(24660242869).jpg"
+ },
+ "p086": {
+  "file": "p086.webp",
+  "title": "File:Tradescantia zebrina (20484324691).jpg",
+  "artist": "Maja Dumat from Deutschland (Germany)",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tradescantia_zebrina_(20484324691).jpg"
+ },
+ "p087": {
+  "file": "p087.webp",
+  "title": "File:Arrowhead Plant (Syngonium podophyllum).jpg",
+  "artist": "The social view",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Arrowhead_Plant_(Syngonium_podophyllum).jpg"
+ },
+ "p163": {
+  "file": "p163.webp",
+  "title": "File:Coriander Seeds.jpg",
+  "artist": "Sanjay Acharya",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Coriander_Seeds.jpg"
+ },
+ "p164": {
+  "file": "p164.webp",
+  "title": "File:Ryerson Market cucumbers on sale.jpg",
+  "artist": "Jason Zhang",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ryerson_Market_cucumbers_on_sale.jpg"
+ },
+ "p165": {
+  "file": "p165.webp",
+  "title": "File:Lagenaria siceraria var peregrina MHNT.BOT.2013.22.54.jpg",
+  "artist": "Roger Culos",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lagenaria_siceraria_var_peregrina_MHNT.BOT.2013.22.54.jpg"
+ },
+ "p166": {
+  "file": "p166.webp",
+  "title": "File:Cucurbita 2011 G1.jpg",
+  "artist": "George Chernilevsky",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Cucurbita_2011_G1.jpg"
+ },
+ "p167": {
+  "file": "p167.webp",
+  "title": "File:Carrots of many colors.jpg",
+  "artist": "Stephen Ausmus",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Carrots_of_many_colors.jpg"
+ },
+ "p168": {
+  "file": "p168.webp",
+  "title": "File:Raphanus sativus leaf.JPG",
+  "artist": "Unknown",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Raphanus_sativus_leaf.JPG"
+ },
+ "p169": {
+  "file": "p169.webp",
+  "title": "File:Phaseolus vulgaris MHNT.BOT.2016.24.73.jpg",
+  "artist": "Roger Culos",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Phaseolus_vulgaris_MHNT.BOT.2016.24.73.jpg"
+ },
+ "p170": {
+  "file": "p170.webp",
+  "title": "File:Capsicum annuum var. Fiesta - MHNT.jpg",
+  "artist": "PierreSelim",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Capsicum_annuum_var._Fiesta_-_MHNT.jpg"
+ },
+ "p171": {
+  "file": "p171.webp",
+  "title": "File:Washed fenugreek leaves for cooking methi-chadachadi.jpg",
+  "artist": "Subhashish Panigrahi",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Washed_fenugreek_leaves_for_cooking_methi-chadachadi.jpg"
+ },
+ "p173": {
+  "file": "p173.webp",
+  "title": "File:Zinnia elegans with Bombus 01.JPG",
+  "artist": "Simon Koopmann",
+  "license": "CC BY-SA 2.0 de",
+  "page": "https://commons.wikimedia.org/wiki/File:Zinnia_elegans_with_Bombus_01.JPG"
+ },
+ "p174": {
+  "file": "p174.webp",
+  "title": "File:Cosmos bipinnatus Blüte-20230819-RM-123333.jpg",
+  "artist": "Ermell",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cosmos_bipinnatus_Bl%C3%BCte-20230819-RM-123333.jpg"
+ },
+ "p175": {
+  "file": "p175.webp",
+  "title": "File:Sunflower head 2015 G1.jpg",
+  "artist": "George Chernilevsky",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Sunflower_head_2015_G1.jpg"
+ },
+ "p176": {
+  "file": "p176.webp",
+  "title": "File:Petunia × hybrida - Karlsruhe.jpg",
+  "artist": "H. Zell",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Petunia_%C3%97_hybrida_-_Karlsruhe.jpg"
+ },
+ "p177": {
+  "file": "p177.webp",
+  "title": "File:കാശിത്തുമ്പ.jpg",
+  "artist": "Challiyan at Malayalam Wikipedia",
+  "license": "CC BY 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:%E0%B4%95%E0%B4%BE%E0%B4%B6%E0%B4%BF%E0%B4%A4%E0%B5%8D%E0%B4%A4%E0%B5%81%E0%B4%AE%E0%B5%8D%E0%B4%AA.jpg"
+ },
+ "p178": {
+  "file": "p178.webp",
+  "title": "File:Yellow Portulaca flower in sunshine, on black background.jpg",
+  "artist": "Basile Morin",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Yellow_Portulaca_flower_in_sunshine,_on_black_background.jpg"
+ },
+ "p179": {
+  "file": "p179.webp",
+  "title": "File:Edelwicke (Lathyrus odoratus) Blüte focus stack-20200628-RM-175552.jpg",
+  "artist": "Ermell",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Edelwicke_(Lathyrus_odoratus)_Bl%C3%BCte_focus_stack-20200628-RM-175552.jpg"
+ },
+ "p184": {
+  "file": "p184.webp",
+  "title": "File:Chia plant leafs 2.jpg",
+  "artist": "Suyash.dwivedi",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chia_plant_leafs_2.jpg"
+ },
+ "p185": {
+  "file": "p185.webp",
+  "title": "File:Dragon fruit plant.jpg",
+  "artist": "Vimalananth V",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dragon_fruit_plant.jpg"
+ },
+ "p189": {
+  "file": "p189.webp",
+  "title": "File:Nepenthes rafflesiana ant.jpg",
+  "artist": "en:User:NepGrower",
+  "license": "CC BY 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Nepenthes_rafflesiana_ant.jpg"
+ },
+ "p191": {
+  "file": "p191.webp",
+  "title": "File:Mint plant in water.jpg",
+  "artist": "Netha Hussain",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mint_plant_in_water.jpg"
+ },
+ "p192": {
+  "file": "p192.webp",
+  "title": "File:Aloe vera Lanzarote.jpg",
+  "artist": "H. Zell",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Aloe_vera_Lanzarote.jpg"
+ },
+ "p193": {
+  "file": "p193.webp",
+  "title": "File:Sunflower microgreens 01.jpg",
+  "artist": "Pannet",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sunflower_microgreens_01.jpg"
+ },
+ "p194": {
+  "file": "p194.webp",
+  "title": "File:Elymus tsukushiensis var transiens - kamojigusa.jpg",
+  "artist": "No machine-readable author provided. Keisotyo assumed (based on copyright claims).",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Elymus_tsukushiensis_var_transiens_-_kamojigusa.jpg"
+ },
+ "p195": {
+  "file": "p195.webp",
+  "title": "File:Lemon balm plant in a pot 12.jpg",
+  "artist": "Netha Hussain",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lemon_balm_plant_in_a_pot_12.jpg"
+ },
+ "p196": {
+  "file": "p196.webp",
+  "title": "File:Tomato je.jpg",
+  "artist": "Softeis",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg"
+ },
+ "p197": {
+  "file": "p197.webp",
+  "title": "File:Amaranthus tricolor kz01.jpg",
+  "artist": "Krzysztof Ziarnek, Kenraiz",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Amaranthus_tricolor_kz01.jpg"
+ },
+ "p099": {
+  "file": "p099.webp",
+  "title": "File:Pot de fleur, ruelle Montréal.jpg",
+  "artist": "Fabe56",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pot_de_fleur,_ruelle_Montr%C3%A9al.jpg"
+ },
+ "p100": {
+  "file": "p100.webp",
+  "title": "File:Coir fibery.jpg",
+  "artist": "Fotokannan",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Coir_fibery.jpg"
+ },
+ "p102": {
+  "file": "p102.webp",
+  "title": "File:Terracotta saucer MET DP1883.jpg",
+  "artist": "Unknown",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Terracotta_saucer_MET_DP1883.jpg"
+ },
+ "p103": {
+  "file": "p103.webp",
+  "title": "File:Narrowleaf Zinnia in a ceramic pot.jpg",
+  "artist": "Slyronit",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Narrowleaf_Zinnia_in_a_ceramic_pot.jpg"
+ },
+ "p104": {
+  "file": "p104.webp",
+  "title": "File:Blumentopf Kunststoff.jpg",
+  "artist": "Sönke Kraft aka Arnulf zu Linden",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Blumentopf_Kunststoff.jpg"
+ },
+ "p105": {
+  "file": "p105.webp",
+  "title": "File:Artificial turf sold in a DIY shop in Tokyo.jpg",
+  "artist": "Syced",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Artificial_turf_sold_in_a_DIY_shop_in_Tokyo.jpg"
+ },
+ "p106": {
+  "file": "p106.webp",
+  "title": "File:Artificial turf sold in a DIY shop in Tokyo 2.jpg",
+  "artist": "Syced",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Artificial_turf_sold_in_a_DIY_shop_in_Tokyo_2.jpg"
+ },
+ "p107": {
+  "file": "p107.webp",
+  "title": "File:Artificial turf yard in Sonoma, California - Sarah Stierch.jpg",
+  "artist": "Missvain",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Artificial_turf_yard_in_Sonoma,_California_-_Sarah_Stierch.jpg"
+ },
+ "p108": {
+  "file": "p108.webp",
+  "title": "File:Tamilnadu coconut coir business culture.jpg",
+  "artist": "PeterKeerthi",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tamilnadu_coconut_coir_business_culture.jpg"
+ },
+ "p110": {
+  "file": "p110.webp",
+  "title": "File:Coir-rolled-up.png",
+  "artist": "Make An Entrance",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Coir-rolled-up.png"
+ },
+ "p112": {
+  "file": "p112.webp",
+  "title": "File:Copped Hall kitchen walled garden, compost bin, Essex, England 1.jpg",
+  "artist": "Acabashi",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Copped_Hall_kitchen_walled_garden,_compost_bin,_Essex,_England_1.jpg"
+ },
+ "p115": {
+  "file": "p115.webp",
+  "title": "File:Meat and bone meal.jpg",
+  "artist": "Unknown",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Meat_and_bone_meal.jpg"
+ },
+ "p119": {
+  "file": "p119.webp",
+  "title": "File:Bird netting on grapevines, Kumeu.jpg",
+  "artist": "Avenue",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bird_netting_on_grapevines,_Kumeu.jpg"
+ },
+ "p120": {
+  "file": "p120.webp",
+  "title": "File:DAP (Diammonium Phosphate) Granules (3).jpg",
+  "artist": "Suyash Dwivedi",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:DAP_(Diammonium_Phosphate)_Granules_(3).jpg"
+ },
+ "p128": {
+  "file": "p128.webp",
+  "title": "File:Interlocked pebbles on a river bed D35 2285 01.jpg",
+  "artist": "ADARSHluck",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Interlocked_pebbles_on_a_river_bed_D35_2285_01.jpg"
+ },
+ "p131": {
+  "file": "p131.webp",
+  "title": "File:Transplantoir bleu - échelle.jpg",
+  "artist": "Clément Bucco-Lechat",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Transplantoir_bleu_-_%C3%A9chelle.jpg"
+ },
+ "p132": {
+  "file": "p132.webp",
+  "title": "File:Spitvork.jpg",
+  "artist": "Unknown",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Spitvork.jpg"
+ },
+ "p148": {
+  "file": "p148.webp",
+  "title": "File:Solar garden light.jpg",
+  "artist": "Leon Brooks",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Solar_garden_light.jpg"
+ },
+ "p151": {
+  "file": "p151.webp",
+  "title": "File:House finch (33687)2.jpg",
+  "artist": "Rhododendrites",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:House_finch_(33687)2.jpg"
+ },
+ "p155": {
+  "file": "p155.webp",
+  "title": "File:HK 中環 Central 民耀街 Man Yiu Street 恒基地產 Henderson Land Development Central Yards 行人天橋 footbridge pine bark chips texture March 2026 N13P 01.jpg",
+  "artist": "Luksongm MWLLOPPEE",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E6%B0%91%E8%80%80%E8%A1%97_Man_Yiu_Street_%E6%81%92%E5%9F%BA%E5%9C%B0%E7%94%A2_Henderson_Land_Development_Central_Yards_%E8%A1%8C%E4%BA%BA%E5%A4%A9%E6%A9%8B_footbridge_pine_bark_chips_texture_March_2026_N13P_01.jpg"
+ },
+ "p156": {
+  "file": "p156.webp",
+  "title": "File:Perlite1.jpg",
+  "artist": "KENPEI",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Perlite1.jpg"
+ },
+ "p157": {
+  "file": "p157.webp",
+  "title": "File:Trowel.jpg",
+  "artist": "Neslihan Gunaydin",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Trowel.jpg"
+ },
+ "p079": {
+  "file": "p079.webp",
+  "title": "File:Dwarf Cavendish.jpg",
+  "artist": "Lumeaalex",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dwarf_Cavendish.jpg"
+ },
+ "p172": {
+  "file": "p172.webp",
+  "title": "File:Zaaddoos van een goudsbloem (Calendula officinalis) 11-09-2020 (d.j.b.).jpg",
+  "artist": "Dominicus Johannes Bergsma",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Zaaddoos_van_een_goudsbloem_(Calendula_officinalis)_11-09-2020_(d.j.b.).jpg"
+ },
+ "p159": {
+  "file": "p159.webp",
+  "title": "File:VitorJubini MercadoDaVilaRubim Vitoria ES (39182859020) (square crop).jpg",
+  "artist": "MTur Destinos",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:VitorJubini_MercadoDaVilaRubim_Vitoria_ES_(39182859020)_(square_crop).jpg"
+ },
+ "p161": {
+  "file": "p161.webp",
+  "title": "File:Okra (Abelmoschus esculentus) Feb 2019. DSC 0060 01.jpg",
+  "artist": "ADARSHluck",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Okra_(Abelmoschus_esculentus)_Feb_2019._DSC_0060_01.jpg"
+ },
+ "p162": {
+  "file": "p162.webp",
+  "title": "File:Spinacia oleracea bd-1.jpg",
+  "artist": "Kayser Ahmad",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_bd-1.jpg"
  }
 }

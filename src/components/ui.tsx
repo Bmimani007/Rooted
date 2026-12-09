@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { memo, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import type { Product } from '../types';
 import { artDataUrl, artBg } from '../lib/art';
@@ -10,23 +10,21 @@ import Icon from './Icon';
 export const inr = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');
 
 export function Logo({ className = '', light = false }: { className?: string; light?: boolean }) {
-  const c = light ? '#FBF8F1' : '#2F4A2A';
-  return (
-    <svg viewBox="0 0 190 62" className={className} role="img" aria-label="Rooted. A little closer to nature">
-      <text x="2" y="36" fontFamily="'Cormorant Garamond', Georgia, serif" fontSize="40" fontWeight="600" fill={c} letterSpacing="-0.5">Rooted.</text>
-      {/* root flourish beneath the t */}
-      <path d="M86 39c0 4 -2 6 -5 8 M86 39c1 4 4 6 8 7 M86 41c0 3 1 6 0 9 M81 47c-2 1 -4 1 -6 0 M94 46c2 1 4 2 5 4" stroke={light ? '#A7B89A' : '#C4704A'} strokeWidth="1.4" fill="none" strokeLinecap="round" />
-      <text x="3" y="58" fontFamily="Inter, sans-serif" fontSize="7.2" letterSpacing="2.6" fill={c} opacity=".85">A LITTLE CLOSER TO NATURE</text>
-    </svg>
-  );
+  // Brand wordmark supplied by the ROOTED team (transparent PNG/WebP in public/brand). light = cream version for dark backgrounds.
+  return <img src={`${import.meta.env.BASE_URL}brand/logo-${light ? 'cream' : 'green'}.webp`} alt="Rooted. A little closer to nature" className={`w-auto select-none ${className}`} width={479} height={180} draggable={false} />;
 }
 
 /** Product image: uploaded/remote photo if present (lazy, with fallback), otherwise the illustrated art. */
-export function ProductImage({ product, className = '', index = 0, alt, bg = true }: { product: Product; className?: string; index?: number; alt?: string; bg?: boolean }) {
+export function ProductImage({ product, className = '', index = 0, alt, bg = true, sizes = '(min-width: 1024px) 300px, 50vw', eager = false }: { product: Product; className?: string; index?: number; alt?: string; bg?: boolean; sizes?: string; eager?: boolean }) {
   const [failed, setFailed] = useState(false);
   const src = product.images[index];
   const altText = alt ?? altFor(product);
-  if (src && !failed) return <img src={src} alt={altText} loading="lazy" decoding="async" onError={() => setFailed(true)} className={`object-cover ${className}`} />;
+  if (src && !failed) {
+    // Bundled photos have a 360px copy in photos/sm/ for cards and thumbnails; the browser picks by rendered size.
+    const m = src.match(/^(.*photos\/)([^/]+\.webp)$/);
+    const srcSet = m ? `${m[1]}sm/${m[2]} 360w, ${src} 720w` : undefined;
+    return <img src={src} srcSet={srcSet} sizes={srcSet ? sizes : undefined} alt={altText} loading={eager ? 'eager' : 'lazy'} decoding="async" onError={() => setFailed(true)} className={`object-cover ${className}`} width={720} height={720} />;
+  }
   return (
     <div className={`relative ${className}`} style={{ background: bg ? artBg(product.id) : undefined }}>
       <img src={artDataUrl(product.art, product.id)} alt={altText} loading="lazy" className="absolute inset-0 w-full h-full object-contain p-[6%]" />
@@ -82,7 +80,7 @@ export function CareLeaves({ level }: { level: number }) {
   );
 }
 
-export function ProductCard({ p, compact = false }: { p: Product; compact?: boolean }) {
+export const ProductCard = memo(function ProductCard({ p, compact = false }: { p: Product; compact?: boolean }) {
   const { addToCart, toggleWish, wishlist, setQuickView } = useStore();
   const wished = wishlist.includes(p.id);
   return (
@@ -109,7 +107,7 @@ export function ProductCard({ p, compact = false }: { p: Product; compact?: bool
       </div>
     </article>
   );
-}
+});
 
 export function SkeletonGrid({ n = 8 }: { n?: number }) {
   return <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" aria-busy="true" aria-label="Loading products">{Array.from({ length: n }, (_, i) => <div key={i} className="card p-3"><div className="skeleton aspect-square" /><div className="skeleton h-4 mt-3 w-3/4" /><div className="skeleton h-4 mt-2 w-1/2" /></div>)}</div>;

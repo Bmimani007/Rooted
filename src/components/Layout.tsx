@@ -91,7 +91,7 @@ function Header() {
       </div>
       <div className="container-r flex items-center gap-3 h-16 md:h-[72px]">
         <button className="lg:hidden w-11 h-11 grid place-items-center -ml-2" onClick={() => setDrawer(true)} aria-label="Open menu"><Icon name="menu" /></button>
-        <Link to="/" aria-label="ROOTED home" className="shrink-0"><Logo className="h-11 md:h-12 w-auto" /></Link>
+        <Link to="/" aria-label="ROOTED home" className="shrink-0"><Logo className="h-12 md:h-14" /></Link>
         <nav aria-label="Main" className="hidden lg:flex items-center gap-0.5 ml-4 text-[15px]">
           {NAV.map((n) => n.mega ? (
             <button key={n.to} onMouseEnter={() => setMega(true)} onClick={() => setMega((m) => !m)} aria-expanded={mega} className="px-2.5 min-h-[44px] inline-flex items-center gap-1 hover:text-forest">{n.label}<Icon name="down" className="w-4 h-4" /></button>

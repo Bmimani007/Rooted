@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import type { Light } from '../types';
-import { DEFAULT_CRITERIA, recommendPlants, buildBudgetPlan, analyseSpace, layoutDesign, alternativesFor, visionAnalyse, lightFromBrightness, type DesignCriteria, type PlanLine, type SpaceAnalysis, type Recommendation, type AreaType } from '../services/aiService';
+import { DEFAULT_CRITERIA, recommendPlants, buildBudgetPlan, analyseSpace, layoutDesign, alternativesFor, visionAnalyse, geminiAnalyse, geminiPlace, geminiAvailable, lightFromBrightness, type DesignCriteria, type PlanLine, type SpaceAnalysis, type Recommendation, type AreaType } from '../services/aiService';
 import { getProduct, effectivePrice, isTrialEligible, productPath, designs } from '../services/productService';
 import { read, write, uid } from '../services/storage';
 import { track } from '../services/analytics';
@@ -26,6 +26,8 @@ export default function Designer() {
   const [c, setC] = useState<DesignCriteria>(draft?.c ?? DEFAULT_CRITERIA);
   const [err, setErr] = useState('');
   const [generating, setGenerating] = useState(0);
+  const [aiOn, setAiOn] = useState(false);
+  useEffect(() => { geminiAvailable().then(setAiOn); }, []);
   const [analysis, setAnalysis] = useState<SpaceAnalysis | null>(null);
   const [recs, setRecs] = useState<Recommendation[]>([]);
   const [lines, setLines] = useState<PlanLine[]>([]);
@@ -53,15 +55,21 @@ export default function Designer() {
     let crit = { ...criteria };
     let a = await analyseSpace(crit, photo);
     if (photo) {
-      const v = await Promise.race([visionAnalyse(photo), new Promise<null>((r) => setTimeout(() => r(null), 1500))]);
-      if (v) { a = { ...a, notes: [...a.notes, ...(v.notes ? [v.notes] : [])], floorSpace: v.floor || a.floorSpace, shelfSpace: v.shelf || a.shelfSpace }; if (crit.light === 'unsure' && v.light) crit.light = v.light as Light; if (!crit.areaType && v.areaType) crit.areaType = v.areaType as AreaType; }
+      const useGemini = await geminiAvailable();
+      const v = useGemini ? await geminiAnalyse(photo) : await Promise.race([visionAnalyse(photo), new Promise<null>((r) => setTimeout(() => r(null), 1500))]);
+      if (v) { a = { ...a, notes: [...a.notes, ...(v.notes ? [v.notes] : [])], floorSpace: v.floor || a.floorSpace, shelfSpace: v.shelf || a.shelfSpace }; if (crit.light === 'unsure' && v.light) { crit.light = v.light as Light; a = { ...a, apparentLight: `${{ low: 'Low light', 'bright-indirect': 'Bright, indirect light', 'bright-direct': 'Direct sun' }[v.light as Light] ?? v.light} (read from your photo)`, notes: a.notes.filter((n) => !n.startsWith('You were not sure')) }; } if (!crit.areaType && v.areaType) crit.areaType = v.areaType as AreaType; }
       else if (crit.light === 'unsure') crit.light = lightFromBrightness(a.brightness);
     }
     await tick(2);
     const r = recommendPlants(crit, 8);
     const pl = buildBudgetPlan(crit, r);
     await tick(3);
-    const placed = layoutDesign(pl.lines, crit);
+    let placed = layoutDesign(pl.lines, crit);
+    if (photo) {
+      // Free Gemini vision looks at the uploaded photo and says where each item should stand: floor, shelf, railing or ceiling.
+      const g = await geminiPlace(photo, placed, crit);
+      if (g) { placed = g.placed; if (g.note) a = { ...a, notes: [...a.notes, `Placement: ${g.note}`] }; }
+    }
     setAnalysis(a); setRecs(r); setPlan(pl); setLines(pl.lines); setItems(placed.map((x) => ({ key: x.key, productId: x.productId, x: x.x, y: x.y, scale: x.scale, rot: x.rot, variantId: pl.lines.find((l) => l.key === x.key)?.variantId })));
     setBudgetDraft(crit.budget); setC(crit);
     track('design_generated', { budget: crit.budget, area: crit.areaType, items: pl.lines.length, has_photo: !!photo });
@@ -128,7 +136,7 @@ export default function Designer() {
             </div>
           </div>
           <aside className="space-y-4">
-            <div className="rounded-2xl bg-sage-100 p-5"><p className="font-serif text-xl text-forest">Your photo stays private</p><p className="text-sm mt-1 text-charcoal/80">In this demo your photo never leaves your browser. It is used only for your recommendations and design, and you can delete it any time from Account → Privacy.</p></div>
+            <div className="rounded-2xl bg-sage-100 p-5"><p className="font-serif text-xl text-forest">Your photo stays private</p><p className="text-sm mt-1 text-charcoal/80">{aiOn ? 'Your photo is sent to Google Gemini to read the space and place the plants. ROOTED does not store it, but on Gemini’s free plan Google may use it to improve its services, so avoid photos showing people or documents. It is used only for your recommendations and design, and you can delete it any time from Account → Privacy.' : 'In this demo your photo never leaves your browser. It is used only for your recommendations and design, and you can delete it any time from Account → Privacy.'}</p></div>
             <div className="rounded-2xl bg-white border border-cream-300 p-5"><p className="font-serif text-xl text-forest">Tips for a good photo</p><ul className="text-sm mt-2 space-y-1 list-disc pl-5"><li>Take it in daylight, from standing height.</li><li>Include the floor and the window if you can.</li><li>Clear clutter from the spot you want to fill.</li></ul></div>
           </aside>
         </section>
@@ -223,7 +231,7 @@ export default function Designer() {
           <section className="grid lg:grid-cols-[1.6fr_1fr] gap-6" aria-labelledby="design-h">
             <div>
               <div className="flex flex-wrap items-end justify-between gap-2"><h2 id="design-h" className="text-3xl">Your space, designed</h2><span className="badge bg-cream-200 text-charcoal">AR preview – coming soon</span></div>
-              <p className="text-xs text-charcoal-500 mt-1 mb-3">AI-generated visualisation. Real plants may look slightly different.{!photos[0] && ' Shown on a sample room because you skipped the photo.'}</p>
+              <p className="text-xs text-charcoal-500 mt-1 mb-3">Preview made by placing real ROOTED product images on {photos[0] ? 'your photo' : 'a sample room'}. Real plants may look slightly different.{!photos[0] && ' Shown on a sample room because you skipped the photo.'}</p>
               <DesignCanvas bg={bg} items={items} onChange={onCanvas} hotspots label="Your space with recommended plants and accessories" />
               <div className="mt-4 flex flex-wrap gap-2">
                 <button className="btn-outline btn-sm" disabled={busy} onClick={() => download(false)}><Icon name="download" className="w-4 h-4" />Download</button>

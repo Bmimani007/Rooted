@@ -250,6 +250,13 @@ export function artSvg(spec: ArtSpec, seed = '', opts: { bg?: string | false } =
   cache.set(key, svg);
   return svg;
 }
-export const artDataUrl = (spec: ArtSpec, seed = '', opts: { bg?: string | false } = {}) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(artSvg(spec, seed, opts));
+const artCache = new Map<string, string>();
+/** Memoised: the same product art is drawn once per session instead of on every render. */
+export const artDataUrl = (spec: ArtSpec, seed = '', opts: { bg?: string | false } = {}) => {
+  const k = JSON.stringify([spec, seed, opts.bg ?? null]);
+  let v = artCache.get(k);
+  if (!v) { v = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(artSvg(spec, seed, opts)); if (artCache.size > 600) artCache.clear(); artCache.set(k, v); }
+  return v;
+};
 const BG = ['#EEF2EC', '#F3EDE0', '#E4EADF', '#F8ECE5', '#EAE6DA'];
 export const artBg = (seed: string) => BG[Math.abs([...seed].reduce((a, c) => a + c.charCodeAt(0), 0)) % BG.length];

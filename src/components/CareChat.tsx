@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { ChatMessage } from '../types';
 import { read, write, uid } from '../services/storage';
-import { careReply, careReplyLLM, llm } from '../services/aiService';
+import { careReply, careReplyLLM, careReplyGemini, geminiAvailable, llm } from '../services/aiService';
 import { getProduct, effectivePrice, productPath } from '../services/productService';
 import { QUICK_PROMPTS, MANUALS } from '../data/care';
 import { track } from '../services/analytics';
@@ -17,10 +17,10 @@ function renderBold(t: string) { return t.split(/\*\*(.+?)\*\*/g).map((s, i) => 
 export default function CareChat({ compact = false, seedQuestion }: { compact?: boolean; seedQuestion?: string }) {
   const [msgs, setMsgs] = useState<ChatMessage[]>(() => read<ChatMessage[]>('chat', [WELCOME]));
   const [text, setText] = useState(''); const [photo, setPhoto] = useState<string | null>(null); const [busy, setBusy] = useState(false); const [err, setErr] = useState('');
-  const [llmOn, setLlmOn] = useState(false); const [hint, setHint] = useState(''); const [llmAvail, setLlmAvail] = useState(false);
+  const [llmOn, setLlmOn] = useState(false); const [hint, setHint] = useState(''); const [llmAvail, setLlmAvail] = useState(false); const [gemini, setGemini] = useState(false);
   const { addToCart, setCareOpen } = useStore();
   const end = useRef<HTMLDivElement>(null); const fileRef = useRef<HTMLInputElement>(null);
-  useEffect(() => { llm().then((s) => setLlmAvail(!!s)); }, []);
+  useEffect(() => { geminiAvailable().then((g) => { setGemini(g); if (!g) llm().then((s) => setLlmAvail(!!s)); }); }, []);
   useEffect(() => { write('chat', msgs.slice(-60)); end.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }); }, [msgs]);
   const asked = useRef(false);
   useEffect(() => { if (seedQuestion && !asked.current) { asked.current = true; send(seedQuestion); } }, [seedQuestion]);
@@ -29,9 +29,10 @@ export default function CareChat({ compact = false, seedQuestion }: { compact?: 
     const question = q.trim(); if (!question && !img) return;
     const user: ChatMessage = { id: uid('m'), role: 'user', text: question || 'Here is a photo of my plant.', image: img ?? undefined };
     const hist = [...msgs, user]; setMsgs(hist); setHint(''); setText(''); setPhoto(null); setBusy(true);
-    track('care_assistant_used', { has_photo: !!img, mode: llmOn ? 'llm' : 'rules' });
+    track('care_assistant_used', { has_photo: !!img, mode: gemini ? 'gemini' : llmOn ? 'llm' : 'rules' });
     let reply = null;
-    if (llmOn) { try { const blob = img ? await (await fetch(img)).blob() : undefined; reply = await careReplyLLM(user.text, msgs, blob); } catch { reply = null; } }
+    if (gemini) reply = await careReplyGemini(user.text, msgs, img ?? undefined);
+    if (!reply && llmOn) { try { const blob = img ? await (await fetch(img)).blob() : undefined; reply = await careReplyLLM(user.text, msgs, blob); } catch { reply = null; } }
     if (!reply) { await new Promise((r) => setTimeout(r, 450)); reply = careReply(question || '', msgs, !!img); }
     const a: ChatMessage = { id: uid('m'), role: 'assistant', text: reply.text, productIds: reply.productIds, checklist: reply.checklist, causes: reply.causes, expert: reply.expert, offerGardener: reply.offerGardener };
     (a as ChatMessage & { followUps?: string[]; manualSlug?: string }).followUps = reply.followUps;
@@ -84,9 +85,10 @@ export default function CareChat({ compact = false, seedQuestion }: { compact?: 
           <button className="btn-primary px-4" disabled={busy || (!text.trim() && !photo)} aria-label="Send"><Icon name="arrow" /></button>
         </form>
         <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-          <p className="text-[11px] text-charcoal-500">AI guidance is not a substitute for an expert. We’ll tell you when you need one.</p>
+          <p className="text-[11px] text-charcoal-500">AI guidance is not a substitute for an expert. We’ll tell you when you need one.{gemini ? ' Questions and photos are sent to Google Gemini (free plan), so please don’t share personal details.' : ''}</p>
           <div className="flex items-center gap-3">
-            {llmAvail && <label className="text-[11px] inline-flex items-center gap-1"><input type="checkbox" checked={llmOn} onChange={(e) => setLlmOn(e.target.checked)} />Smarter answers (Claude)</label>}
+            {gemini && <span className="text-[11px] text-charcoal-500">Answers by Gemini</span>}
+            {llmAvail && !gemini && <label className="text-[11px] inline-flex items-center gap-1"><input type="checkbox" checked={llmOn} onChange={(e) => setLlmOn(e.target.checked)} />Smarter answers (Claude)</label>}
             {msgs.length > 1 && <button className="text-[11px] underline text-charcoal-500" onClick={() => setMsgs([WELCOME])}>Clear chat</button>}
           </div>
         </div>

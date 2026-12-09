@@ -2,7 +2,7 @@ import { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout';
 import Home from './pages/Home';
-import { SkeletonGrid } from './components/ui';
+import { Logo, SkeletonGrid } from './components/ui';
 
 const Shop = lazy(() => import('./pages/Shop'));
 const ProductPage = lazy(() => import('./pages/Product'));
@@ -25,7 +25,7 @@ const NotFound = lazy(() => import('./pages/NotFound'));
 export default function App() {
   return (
     <Layout>
-      <Suspense fallback={<div className="container-r py-10"><SkeletonGrid /></div>}>
+      <Suspense fallback={<div className="container-r py-10"><Logo className="h-10 mx-auto mb-6 opacity-80 animate-pulse" /><SkeletonGrid /></div>}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/shop" element={<Shop />} />

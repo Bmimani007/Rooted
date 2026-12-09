@@ -1,7 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useMemo, useState } from 'react';
 import { useSeo } from '../hooks/useSeo';
-import { getAllProducts, getProduct, posts, articles, productPath , photoUrl, photoForArt } from '../services/productService';
+import { getAllProducts, getProduct, posts, articles, productPath , photoUrl, photoForArt, smallPhoto } from '../services/productService';
 import { SPACES, FAMILY_META } from '../data/catalog';
 import { artDataUrl } from '../lib/art';
 import { roomDataUrl } from '../lib/scenes';
@@ -12,7 +12,7 @@ function HeroScene() {
   const hero = photoUrl('hero');
   if (hero) return (
     <div className="relative aspect-[4/3] rounded-[20px] overflow-hidden shadow-lift">
-      <img src={hero} alt="Bright living room filled with indoor plants" className="absolute inset-0 w-full h-full object-cover" fetchPriority="high" />
+      <img src={hero} srcSet={`${smallPhoto(hero)} 600w, ${hero} 1200w`} sizes="(min-width: 1024px) 50vw, 100vw" alt="Bright living room filled with indoor plants" className="absolute inset-0 w-full h-full object-cover" fetchPriority="high" />
       <div className="absolute left-3 bottom-3 right-3 sm:right-auto bg-white/95 rounded-xl px-3 py-2 text-sm shadow-soft flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full bg-terra" />Living room · bright indirect · budget ₹8,000</div>
     </div>
   );
@@ -73,7 +73,7 @@ export default function Home() {
           <div className="mt-8 grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-9 gap-3">
             {SPACES.map((s) => { const p = getAllProducts().find((x) => x.art.type === s.art); return (
               <Link key={s.slug} to={`/shop/plants?space=${s.slug}`} className="group text-center">
-                <div className="aspect-square rounded-2xl bg-sage-100 overflow-hidden transition-transform group-hover:-translate-y-1">{photoUrl('space-' + s.slug) ? <img src={photoUrl('space-' + s.slug)} alt="" loading="lazy" className="w-full h-full object-cover" /> : p && <ProductImage product={p} alt="" className="w-full h-full" />}</div>
+                <div className="aspect-square rounded-2xl bg-sage-100 overflow-hidden transition-transform group-hover:-translate-y-1">{photoUrl('space-' + s.slug) ? <img src={smallPhoto(photoUrl('space-' + s.slug))} alt="" loading="lazy" className="w-full h-full object-cover" /> : p && <ProductImage product={p} alt="" className="w-full h-full" />}</div>
                 <span className="mt-2 block text-sm font-medium group-hover:text-forest">{s.label}</span>
               </Link>); })}
           </div>
@@ -103,7 +103,7 @@ export default function Home() {
             <div className="mt-6 flex flex-wrap gap-3"><Link to="/shop/plants?mode=trial" className="btn-primary">Browse trial plants</Link><Link to="/trial" className="btn text-cream border border-cream/40 hover:bg-white/10">How it works</Link></div>
           </div>
           <div className="relative min-h-[220px] bg-forest-700">
-            {['fiddle-leaf-fig', 'orchid-phalaenopsis', 'calathea-rattlesnake'].map((s, i, arr) => { const p = getProduct(s); const allPhotos = arr.every((x) => getProduct(x)?.images[0]); return p && (allPhotos ? <img key={s} src={p.images[0]} alt="" loading="lazy" className="absolute top-0 bottom-0 h-full object-cover border-l-4 border-forest-700 first:border-l-0" style={{ left: `${i * 33.33}%`, width: '33.34%' }} /> : <img key={s} src={artDataUrl(p.art, p.id)} alt="" className="absolute bottom-0" style={{ left: `${i * 30 + 2}%`, width: i === 0 ? '44%' : '34%' }} />); })}
+            {['fiddle-leaf-fig', 'orchid-phalaenopsis', 'calathea-rattlesnake'].map((s, i, arr) => { const p = getProduct(s); const allPhotos = arr.every((x) => getProduct(x)?.images[0]); return p && (allPhotos ? <img key={s} src={smallPhoto(p.images[0])} alt="" loading="lazy" className="absolute top-0 bottom-0 h-full object-cover border-l-4 border-forest-700 first:border-l-0" style={{ left: `${i * 33.33}%`, width: '33.34%' }} /> : <img key={s} src={artDataUrl(p.art, p.id)} alt="" className="absolute bottom-0" style={{ left: `${i * 30 + 2}%`, width: i === 0 ? '44%' : '34%' }} />); })}
           </div>
         </div></Reveal>
       </section>
@@ -165,7 +165,7 @@ export default function Home() {
         <div className="mt-8 grid md:grid-cols-3 gap-5">
           {recentPosts.map((p) => (
             <Link key={p.id} to="/community" className="card overflow-hidden hover:shadow-lift transition-shadow">
-              {p.art && <div className="bg-sage-100 aspect-[16/9] grid place-items-center overflow-hidden">{photoForArt(p.art.type) ? <img src={photoForArt(p.art.type)} alt="" loading="lazy" className="w-full h-full object-cover" /> : <img src={artDataUrl(p.art, p.id)} alt="" className="h-full" />}</div>}
+              {p.art && <div className="bg-sage-100 aspect-[16/9] grid place-items-center overflow-hidden">{photoForArt(p.art.type) ? <img src={smallPhoto(photoForArt(p.art.type))} alt="" loading="lazy" className="w-full h-full object-cover" /> : <img src={artDataUrl(p.art, p.id)} alt="" className="h-full" />}</div>}
               <div className="p-5"><p className="text-xs text-charcoal-500">{p.category} · {p.author}</p><h3 className="mt-1 text-xl leading-snug">{p.title}</h3><p className="text-sm text-charcoal/75 mt-1 line-clamp-2">{p.body}</p><p className="mt-2 text-sm text-terra flex items-center gap-1"><Icon name="heart" className="w-4 h-4" />{p.likes}</p></div>
             </Link>
           ))}
@@ -190,7 +190,7 @@ export default function Home() {
         <div className="mt-8 grid md:grid-cols-3 gap-5">
           {blog.map((a) => (
             <Link key={a.slug} to={`/blog/${a.slug}`} className="card overflow-hidden group">
-              <div className="aspect-[16/9] bg-cream-200 grid place-items-center overflow-hidden">{photoForArt(a.art?.type) ? <img src={photoForArt(a.art?.type)} alt="" loading="lazy" className="w-full h-full object-cover transition-transform group-hover:scale-105" /> : <img src={artDataUrl(a.art, a.slug)} alt="" className="h-full transition-transform group-hover:scale-105" />}</div>
+              <div className="aspect-[16/9] bg-cream-200 grid place-items-center overflow-hidden">{photoForArt(a.art?.type) ? <img src={smallPhoto(photoForArt(a.art?.type))} alt="" loading="lazy" className="w-full h-full object-cover transition-transform group-hover:scale-105" /> : <img src={artDataUrl(a.art, a.slug)} alt="" className="h-full transition-transform group-hover:scale-105" />}</div>
               <div className="p-5"><p className="text-xs text-charcoal-500">{a.category} · {a.readMins} min read</p><h3 className="mt-1 text-xl leading-snug group-hover:underline">{a.title}</h3></div>
             </Link>
           ))}

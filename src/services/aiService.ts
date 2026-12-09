@@ -5,7 +5,8 @@
  * To use a real model/back-end later, replace the functions in this file — the UI only depends on their return shapes.
  */
 import type { Product, Light, ChatMessage } from '../types';
-import { getAllProducts, getProduct, effectivePrice, isTrialEligible, isChemical } from './productService';
+import { getAllProducts, getProduct, effectivePrice, isTrialEligible, isChemical, collectionPlants } from './productService';
+import { read } from './storage';
 import { KNOWLEDGE, MANUALS, type Problem } from '../data/care';
 
 export type AreaType = 'bedroom' | 'living-room' | 'balcony' | 'terrace' | 'office-desk' | 'hostel-room' | 'kitchen' | 'garden' | 'other';
@@ -323,5 +324,68 @@ export async function visionAnalyse(photoDataUrl: string): Promise<{ areaType?: 
     ]);
     if (!res) return null;
     return JSON.parse(res.text.slice(res.text.indexOf('{'), res.text.lastIndexOf('}') + 1));
+  } catch { return null; }
+}
+
+// ---------------- Gemini (free tier) through the site's own /api functions on Vercel ----------------
+// The API key lives only in the server's GEMINI_API_KEY variable. The artifact and offline builds have no server, so they skip this.
+let geminiPromise: Promise<boolean> | null = null;
+async function postJSON<T>(url: string, body?: unknown, ms = 25000): Promise<T> {
+  const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), ms);
+  try {
+    const r = await fetch(url, body === undefined ? { signal: ctrl.signal } : { method: 'POST', signal: ctrl.signal, headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return (await r.json()) as T;
+  } finally { clearTimeout(t); }
+}
+export function geminiAvailable(): Promise<boolean> {
+  if (import.meta.env.VITE_ROUTER === 'hash' || location.protocol === 'file:') return Promise.resolve(false);
+  if (!geminiPromise) geminiPromise = postJSON<{ configured?: boolean }>('/api/care', undefined, 4000).then((j) => !!j.configured).catch(() => false);
+  return geminiPromise;
+}
+
+const PETS_RE = /\b(cat|cats|dog|dogs|pet|pets|puppy|kitten|child|children|kid|kids|baby|toddler)\b/;
+function designerDraft(): Partial<DesignCriteria> | null {
+  return read<{ c?: Partial<DesignCriteria> } | null>('designer:draft', null)?.c ?? null;
+}
+function careContext() {
+  const catalogue = getAllProducts().filter((p) => p.status === 'published' && p.family !== 'bundle' && p.stock > 0).map((p) => [p.slug, p.name, `Rs${effectivePrice(p)}`,
+    p.plant ? `${p.plant.light}, water ${p.plant.water}, ${p.plant.petSafe ? 'pet-safe' : 'NOT pet-safe'}${isTrialEligible(p) ? ', try-at-home' : ''}` : p.accessory?.nature === 'organic' ? 'organic' : '',
+    isChemical(p) ? 'CHEMICAL' : ''].filter(Boolean).join('|')).join('\n');
+  const collection = collectionPlants.all().map((c) => c.name).join(', ');
+  const d = designerDraft();
+  const space = d && d.areaType ? `${d.areaType}, light ${d.light}, ${d.placement}, size ${d.size}, budget Rs${d.budget}${d.pets ? ', has pets' : ''}${d.children ? ', has young children' : ''}, style ${d.style}` : '';
+  return { catalogue, collection, space };
+}
+export async function careReplyGemini(text: string, history: ChatMessage[], image?: string): Promise<CareReply | null> {
+  if (!(await geminiAvailable())) return null;
+  try {
+    const j = await postJSON<{ text: string; causes?: CareReply['causes']; checklist?: string[]; productSlugs?: string[]; expert?: string; offerGardener?: boolean; followUps?: string[] }>('/api/care', {
+      question: text, image, history: history.filter((m) => m.id !== 'w').slice(-8).map((m) => ({ role: m.role, text: m.text })), context: careContext(),
+    });
+    const d = designerDraft();
+    const careful = PETS_RE.test([...history.filter((m) => m.role === 'user').map((m) => m.text), text].join(' ').toLowerCase()) || !!d?.pets || !!d?.children;
+    // Re-check the model's picks here: only real, published products, and no chemicals or unsafe plants around pets and children.
+    const productIds = (j.productSlugs || []).map((s) => getProduct(s)).filter((p): p is Product => !!p && p.status === 'published')
+      .filter((p) => !(careful && (isChemical(p) || (p.plant && !p.plant.petSafe)))).map((p) => p.id).slice(0, 4);
+    const nz = <T,>(a?: T[]) => (a && a.length ? a : undefined);
+    return { text: j.text, causes: nz(j.causes), checklist: nz(j.checklist), productIds, expert: j.expert || undefined, offerGardener: !!j.offerGardener, followUps: nz(j.followUps) };
+  } catch { return null; }
+}
+
+export interface VisionResult { areaType?: string; light?: string; floor?: string; shelf?: string; notes?: string }
+export async function geminiAnalyse(photo: string): Promise<VisionResult | null> {
+  if (!(await geminiAvailable())) return null;
+  try { return await postJSON<VisionResult>('/api/space', { mode: 'analyse', image: photo }, 20000); } catch { return null; }
+}
+/** Asks Gemini where each item should sit on the user's own photo. Returns the layout with Gemini's positions, or null. */
+export async function geminiPlace(photo: string, placed: Placed[], c: DesignCriteria): Promise<{ placed: Placed[]; note: string } | null> {
+  if (!placed.length || !(await geminiAvailable())) return null;
+  const items = placed.map((p) => { const pr = getProduct(p.productId); const t = pr?.art.type as string; return { key: p.key, name: pr?.name ?? '', kind: p.zone === 'floor' && pr?.family === 'plant' && TALL.includes(t) ? 'tall floor plant' : p.zone === 'floor' && pr?.family === 'plant' ? 'small plant' : p.zone }; });
+  try {
+    const j = await postJSON<{ placements: { key: string; x: number; y: number; scale: number }[]; note: string }>('/api/space', { mode: 'place', image: photo, items, space: `${c.areaType || 'space'}, ${c.placement}, ${c.size}` }, 25000);
+    if (!j.placements?.length) return null;
+    const by = new Map(j.placements.map((p) => [p.key, p]));
+    return { placed: placed.map((p) => { const g = by.get(p.key); return g ? { ...p, x: g.x, y: g.y, scale: +(p.scale * g.scale).toFixed(2) } : p; }), note: j.note };
   } catch { return null; }
 }

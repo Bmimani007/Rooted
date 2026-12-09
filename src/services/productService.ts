@@ -21,6 +21,8 @@ const withPhotos = (p: Product): Product => {
   return imgs.length ? { ...p, images: imgs } : p;
 };
 /** Credit for the photo shown first on a product, if it is one of the bundled Commons photos. */
+/** The half-size copy of a bundled photo (photos/sm/), for tiles and cards. */
+export const smallPhoto = (url?: string) => url?.replace(/photos\/([^/]+\.webp)$/, 'photos/sm/$1');
 export const photoCredit = (p: Product): PhotoCredit | undefined => {
   const src = p.images[0]; if (!src) return undefined;
   const m = src.match(/photos\/([^/.]+)\.webp$/); return m ? PHOTOS[m[1]] : undefined;

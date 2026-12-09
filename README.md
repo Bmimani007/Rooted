@@ -6,6 +6,10 @@ ROOTED sells **natural plants only**. There are no artificial plants anywhere in
 
 Everything runs in the browser. There is no server: data is seeded from JSON and saved in `localStorage`, so carts, orders, trials, bookings, designs and admin edits persist per browser. Payments are simulated ("Demo payment. No real charges.").
 
+## Just want to look at it?
+
+Open `ready-to-open/index.html` with a double-click. It is a prebuilt copy that works straight from your disk (no install, no server). The root `index.html` is the source template and shows a blank page if opened directly. Rebuild the ready-to-open copy with `npm run build:offline`.
+
 ## Run it
 
 ```bash
@@ -22,7 +26,7 @@ Requires Node 18+.
 
 | Host | Build | Notes |
 | --- | --- | --- |
-| Netlify, Vercel, Cloudflare Pages | `npm run build` | Add a SPA fallback so every path serves `index.html` (Netlify: `/* /index.html 200` in `public/_redirects`; Vercel: a rewrite to `/index.html`). Set `SITE_URL=https://your-domain` when building so the sitemap and canonical URLs are right. |
+| Netlify, Vercel, Cloudflare Pages | `npm run build` | Add a SPA fallback so every path serves `index.html` (Netlify: `/* /index.html 200` in `public/_redirects`; Vercel: already set in `vercel.json`). Set `SITE_URL=https://your-domain` when building so the sitemap and canonical URLs are right. |
 | GitHub Pages, S3, any plain folder | `npm run build:static` | Uses `#/` URLs, so no server rewrites are needed. |
 
 Deploy steps (Netlify example): push the folder to a Git repo, create a new site from it, build command `npm run build`, publish directory `dist`.
@@ -44,11 +48,35 @@ Deploy steps (Netlify example): push the folder to a Git repo, create a new site
 
 ### The "AI"
 
-The demo uses transparent rules in `src/services/aiService.ts` (plant scoring, budget split, layout, keyword-matched care knowledge with pet and child safety filters). When the site is opened as a Claude artifact, the chat can optionally use Claude for smarter answers; otherwise the rules are used. To use a real model in production, replace `careReplyLLM()` and `visionAnalyse()` with calls to your own backend.
+Without a key, the site uses transparent rules in `src/services/aiService.ts` (plant scoring, budget split, layout, keyword-matched care knowledge with pet and child safety filters). This is also what the artifact and the offline `ready-to-open` copy use, because they have no server.
+
+On Vercel, two serverless functions in `api/` add free Google Gemini:
+
+- `api/care.js` answers the Plant Care Assistant. It gets the question, any photo, the shopper's plant collection, their Design My Space answers and the live catalogue, so it can name real ROOTED products. The rules stay: it asks for more information instead of guessing, ranks causes, never suggests chemicals around pets or children (the browser re-checks this too), sends poisoning cases to a vet, and offers Book a Gardener when an expert is needed.
+- `api/space.js` reads an uploaded room photo (space type, light, floor and shelf space) and then decides where each recommended item should stand on that photo, so the real product images sit on the floor, shelves, railing or ceiling.
+
+If Gemini fails, times out or hits the free limit, the site quietly falls back to the rules. The key is only read on the server and never reaches the browser.
+
+Gemini's image generation and editing models are not on the free tier, so the design image is made by placing real ROOTED product images on the shopper's photo rather than generating a new photo. Turning on generated photos would need a paid Gemini plan.
+
+#### Turning Gemini on (free, about 5 minutes)
+
+1. Go to https://aistudio.google.com/apikey and sign in with a Google account.
+2. Click **Create API key**, pick or create a project, and copy the key. Do not add billing; the free tier is enough for a class demo.
+3. In Vercel, open the project, then **Settings → Environment Variables**.
+4. Add `GEMINI_API_KEY` with the key as its value, for Production (and Preview if you like). Save.
+5. Go to **Deployments**, open the menu on the latest one and click **Redeploy** (environment variables only apply to new deployments).
+6. Check it: open `https://your-site.vercel.app/api/care` and you should see `{"configured":true}`. The chat will show "Answers by Gemini".
+
+Optional: set `GEMINI_MODEL` to choose another model (default `gemini-3.5-flash-lite`, about 15 requests a minute free). Free-tier data may be used by Google to improve its products, which the site tells shoppers before they send a photo. Never put the key in the code or in a `VITE_` variable.
 
 ### Images
 
-Product images are drawn as SVG illustrations (`src/lib/art.ts`) so the demo has no broken links and no licensing issues. Every product also accepts real image URLs or uploaded images through the admin form; those take priority over the illustration.
+Most products use real photos from Wikimedia Commons (`public/photos/`, with a half-size copy in `public/photos/sm/` for cards). Each one is credited on the product page and on `/credits`. Products without a good free photo use the drawn SVG illustrations (`src/lib/art.ts`). Images added through the admin form take priority over both.
+
+### Speed
+
+Product cards load the small photo copy, the catalogue and React libraries are split into their own long-cached files, and `vercel.json` sets one-year caching on `/assets/` and 30 days on `/photos/` and `/brand/`.
 
 ## Project structure
 

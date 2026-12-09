@@ -93,7 +93,7 @@ export async function renderComposite(bg: string, items: CanvasItem[], opts: { p
     }
   }
   ctx.fillStyle = 'rgba(251,248,241,.9)'; ctx.fillRect(0, H - 34, W, 34); ctx.fillStyle = '#2F4A2A'; ctx.font = '16px Inter, sans-serif';
-  ctx.fillText('ROOTED · AI-generated visualisation. Real plants may look slightly different.', 14, H - 12);
+  ctx.fillText('ROOTED · Preview with real ROOTED product images. Real plants may look slightly different.', 14, H - 12);
   const type = opts.jpeg ? 'image/jpeg' : 'image/png';
   const dataUrl = c.toDataURL(type, 0.8);
   const blob: Blob = await new Promise((r) => c.toBlob((bb) => r(bb!), type, 0.8));
