@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply font-sans text-[16px] leading-relaxed antialiased; overflow-x: clip; }
+  h1, h2, h3, .font-serif { font-family: "Cormorant Garamond", Georgia, serif; letter-spacing: -0.01em; }
+  h1 { @apply text-4xl md:text-5xl font-semibold leading-[1.05] text-forest; text-wrap: balance; }
+  h2 { @apply text-3xl md:text-[2.4rem] font-semibold leading-tight text-forest; text-wrap: balance; }
+  h3 { @apply text-xl font-semibold text-forest; }
+  :focus-visible { outline: 3px solid #C4704A; outline-offset: 2px; border-radius: 6px; }
+  input, select, textarea { font-size: 16px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+}
+@layer components {
+  .container-r { @apply mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 min-h-[44px] font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap; }
+  .btn-primary { @apply btn bg-terra text-white hover:bg-terra-600; }
+  .btn-forest { @apply btn bg-forest text-cream hover:bg-forest-700; }
+  .btn-outline { @apply btn border border-forest/30 text-forest bg-white/60 hover:bg-forest-50; }
+  .btn-ghost { @apply btn text-forest hover:bg-forest-50 px-3; }
+  .btn-sm { @apply min-h-[36px] px-3 text-sm rounded-lg; }
+  .card { @apply bg-white rounded-2xl shadow-soft border border-cream-300/60; }
+  .input { @apply w-full rounded-xl border border-charcoal/20 bg-white px-3 min-h-[44px] text-charcoal placeholder:text-charcoal-500/70 focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/20; }
+  .label { @apply block text-sm font-medium text-charcoal mb-1; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full border px-3 min-h-[36px] text-sm whitespace-nowrap transition-colors; }
+  .chip-on { @apply chip bg-forest text-cream border-forest; }
+  .chip-off { @apply chip bg-white text-charcoal border-charcoal/15 hover:border-forest/50; }
+  .badge { @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold leading-5 whitespace-nowrap; }
+  .eyebrow { @apply text-sm font-medium text-sage-600; }
+  .prose-r p { @apply mb-4 text-charcoal/90 leading-7; }
+  .prose-r h2 { @apply mt-10 mb-3 text-2xl md:text-3xl; }
+  .prose-r h3 { @apply mt-6 mb-2; }
+  .prose-r ul { @apply list-disc pl-6 mb-4 space-y-1; }
+  .skeleton { background: linear-gradient(90deg,#F3EDE0 0,#FBF8F1 50%,#F3EDE0 100%); background-size: 800px 100%; @apply animate-shimmer rounded-xl; }
+  .scroll-x { @apply flex gap-4 overflow-x-auto pb-2; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+  .scroll-x > * { scroll-snap-align: start; flex: none; }
+}
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+@media print { header, footer, .no-print, nav { display: none !important; } body { background: #fff; } }
